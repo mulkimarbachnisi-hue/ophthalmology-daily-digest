@@ -256,7 +256,7 @@
     </div>
 
     <div class="hero">
-      <h1>👁️ 眼科人工智能泛化瓶颈与解法：构建持续演进的医学AI</h1>
+      <h1>👁️ 大语言模型在眼科摘要评审中的机构与作者身份偏见</h1>
       <p>2026-12-30 · 眼科前沿精读与逐句英语发音跟读</p>
     </div>
 
@@ -290,73 +290,71 @@
     <div class="card article">
       <h2>📄 今日精选文献（精读）| 2026-12-30</h2>
 <ul>
-<li><strong>英文标题</strong>：Towards Generalizable Artificial Intelligence in Ophthalmology.</li>
-<li><strong>期刊与时间</strong>：Progress in retinal and eye research | 2026 Dec 24</li>
-<li><strong>作者与机构</strong>：Sean Farrell, Mengyu Wang, Tina Hernandez-Boussard, Joshua D Stein, Sophia Y Wang. Byers Eye Institute, Stanford University, Palo Alto, CA, USA.</li>
-<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43240627/">PubMed (PMID: 43240627)</a> | <a href="https://doi.org/10.1016/j.preteyeres.2026.101558">DOI</a></li>
+<li><strong>英文标题</strong>：Author Status and Large Language Model Evaluation of Ophthalmology Abstracts.</li>
+<li><strong>期刊与时间</strong>：JAMA ophthalmology | 2026 Dec 23</li>
+<li><strong>作者与机构</strong>：Alessandro Berni, Daniel Shu Wei Ting, Chiara Olivieri, et al. (Last author: Enrico Borrelli). Department of Neurosciences, Psychology, Drug Research, and Child Health, Eye Clinic, University of Florence, Florence, Italy.</li>
+<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43231477/">PubMed (PMID: 43231477)</a> | <a href="https://doi.org/10.1001/jamaophthalmol.2026.5798">DOI</a></li>
 </ul>
 <hr />
 <h3>1. 🔬 科研速览与专业洞察（提升专业度）</h3>
 <ul>
-<li><strong>一句话结论（Take-home Message）</strong>：眼科人工智能（AI）模型的泛化失效主要源于输入数据采集差异、人群特征不匹配及结局标签不一致，解决之道在于建立持续的、特定机构的、亚组分层的动态监测与多维度验证体系。</li>
-<li><strong>研究背景与痛点</strong>：深度学习模型在眼科领域往往在构建它们的中心表现优异，但在实际部署时却频繁失效。近期眼科AI系统性回顾显示，仅40.3%（25/62）的研究执行了外部验证，绝大多数已发表的性能估计其泛化能力未经检验。</li>
-<li><strong>核心设计与关键数据</strong>：本叙事性综述深度剖析了泛化失败的三大根源：(1) 输入数据获取方式的差异，如光学相干断层扫描（OCT）的跨厂商差异、图像质量波动和捷径学习；(2) 人群特征差异，涵盖人口统计学代表性不足；(3) 结局标签的不一致，源于阅片者间分歧、青光眼等疾病缺乏共识定义以及对不完美代理指标（如医保账单代码）的依赖。同时，文章系统归纳了当前前沿解法，包括公平感知与领域对抗训练、基础模型、联邦学习、合成数据以及输入与结局的标准化。</li>
-<li><strong>临床转化意义</strong>：颠覆了传统“一次验证、终身有效”的AI监管认知。强调泛化性不是模型能够一劳永逸证明的固有属性，而是一项需要持续进行、基于特定临床站点和亚组分层监测的动态声明，直接指导未来眼科医疗器械的监管合规与临床落地。</li>
+<li><strong>一句话结论（Take-home Message）</strong>：在对眼科研究摘要进行大语言模型（LLM）质量评估时，附加的作者身份与机构声誉信息会导致模型评分产生显著偏差（pooled difference, 4.0 points [95% CI, 3.7-4.2 points]），这种偏差主要源于对低排名作者信息的降分惩罚，提示在学术同行评议的自动化辅助中应实行盲审机制。</li>
+<li><strong>研究背景与痛点</strong>：随着大型语言模型（LLMs）被越来越广泛地建议用于协助学术同行评议，学术界亟需测试它们是否会复制人类审稿人常有的“马太效应”或与作者学术地位相关的偏见。</li>
+<li><strong>核心设计与关键数据</strong>：本研究是一项横断面研究，纳入了199篇原始研究摘要。每篇摘要在4个LLM（Claude Haiku 4.5、GPT-4.1 mini、Gemini 2.5 Flash、Claude Opus 4.8）下以4种条件进行测试（盲审、真实身份、虚构高排名、虚构低排名）。在620次配对比较中，所有模型对附加高排名信息的相同摘要给出的评分均高于低排名信息，差异从1.5分到5.9分不等。偏见在“可信度（trustworthiness）”和“伦理合规性（ethical adherence）”维度表现最显著。</li>
+<li><strong>临床转化意义</strong>：随着AI辅助工具深度嵌入眼科期刊的投稿初筛与评审工作，防止算法继承甚至放大人类专家的名誉偏见，是确保学术公平与转化真实性的关键环节。</li>
 </ul>
 <hr />
 <h3>2. 💡 科研敏感度拆解（提升科研思维）</h3>
 <ul>
-<li><strong>选题与方法亮点</strong>：精准切中当前眼科AI临床转化的“最后一公里”痛点，从数据源头、人群偏倚、标签噪声三个维度构建了闭环分析框架，并严格区分了冻结状态（迁移性）与本地适应（适应性）的评估差异。</li>
-<li><strong>局限性与批判性思考</strong>：作为叙事性综述（Narrative Review），虽然理论框架深刻全面，但缺乏系统性定量荟萃分析（Meta-analysis）来量化不同泛化校正策略在各类眼科影像任务中的实际效能增益。</li>
-<li><strong>延伸课题灵感</strong>：可基于联邦学习架构，设计一项针对多中心OCT设备的糖尿病视网膜病变筛查AI泛化性能及域自适应（Domain Adaptation）的随机对照临床研究。</li>
+<li><strong>选题与方法亮点</strong>：创新性地利用结构化提示词（Prompt）内的元数据操纵（within-abstract metadata manipulation），定量解构了LLM在处理科研学术文本时的潜在声誉偏见，方法学设计严谨、对照分组清晰。</li>
+<li><strong>局限性与批判性思考</strong>：研究仅针对摘要进行了测试，未完全涵盖长篇幅的全文审阅；同时，模型版本更新迅速，研究结论具有一定的时间窗口敏感性。</li>
+<li><strong>延伸课题灵感</strong>：未来可进一步探讨多模态LLM在评估眼科影像学研究（如OCT、眼底彩照AI诊断论文）时，是否会受到作者学术网络或机构地理位置的隐性干扰。</li>
 </ul>
 <hr />
 <h3>3. 📖 医学英文精读（提升专业英语）</h3>
 <ul>
 <li><strong>原文金句摘录（2–3 句）</strong>：<br />
-  1. Deep learning models in ophthalmology rarely fail where they are built; they fail where they are deployed. （眼科深度学习模型很少在它们被构建的地方失败；它们在被部署的地方失败。）<br />
-  2. We argue that generalizability is not a property a model can demonstrate once and for all, but a claim requiring continuous, site-specific, subgroup-stratified monitoring. （我们认为，泛化性并不是模型能够一劳永逸证明的属性，而是一项需要持续的、特定于站点的、亚组分层的监测的声明。）<br />
-  3. Aggregate AUROC must be supplemented by subgroup-stratified and fairness metrics, calibration, an explicit distinction between frozen and locally adapted evaluation. （总体受试者工作特征曲线下面积必须辅以亚组分层和公平性指标、校准度，以及对冻结评估与本地适应评估的明确区分。）</li>
-<li><strong>核心眼科术语表（7 个）</strong>：</li>
-<li><code>Optical Coherence Tomography (OCT) — 光学相干断层扫描 — 眼科高分辨率断层成像核心技术，跨厂商设备差异常导致AI泛化失效</code></li>
-<li><code>External Validation — 外部验证 — 在独立于建模数据集的新人群与新设备中评估AI模型的泛化性能</code></li>
-<li><code>Shortcut Learning — 捷径学习 — AI模型利用数据中的非因果浅层特征（如伪影）而非真正的病理特征进行分类</code></li>
-<li><code>Domain-Adversarial Training — 领域对抗训练 — 一种旨在消除源域与目标域特征分布差异的机器学习训练策略</code></li>
-<li><code>Federated Learning — 联邦学习 — 在不共享原始患者隐私数据的前提下，多中心协作训练机器学习模型的隐私保护技术</code></li>
-<li><code>Subgroup-Stratified Monitoring — 亚组分层监测 — 针对不同年龄、种族及疾病严重程度等亚组进行的独立性能跟踪评估</code></li>
-<li><code>Dataset Shift — 数据偏移 — 训练集与实际部署测试集之间由于时间、设备或人群变化导致的分布差异</code></li>
+  1. <strong>s1</strong>: "Large language models (LLMs) are increasingly proposed to assist scholarly peer review, but whether they reproduce the status-related biases affecting human reviewers is barely tested."（大型语言模型越来越多地被提议用于协助学术同行评议，但它们是否会重现影响人类审稿人的地位相关偏见，几乎未经过测试。）<br />
+  2. <strong>s2</strong>: "Identical abstracts scored higher with higher-ranking information than with lower-ranking information in every model, ranging from a difference of 1.5 points to 5.9 points."（在每一个模型中，带有较高排名信息的相同摘要得分均高于带有较低排名信息的信息，差异从1.5分到5.9分不等。）</li>
+<li><strong>核心眼科术语表（5–8 个）</strong>：</li>
+<li><code>Large language model (LLM) — 大语言模型 — 在眼科自然语言处理与临床文献辅助中广泛应用</code></li>
+<li><code>Peer review — 同行评议 — 眼科学术期刊保障论文质量的核心审稿机制</code></li>
+<li><code>Cross-sectional study — 横断面研究 — 用于评估特定时间点医学文献与特征分布的流行病学设计</code></li>
+<li><code>Intraclass correlation coefficient (ICC) — 类内相关系数 — 用于评估模型测试-重测试信度与一致性的统计指标</code></li>
+<li><code>Bland-Altman limits — Bland-Altman界限 — 用于评估临床或模型测量方法之间一致性的统计图表分析法</code></li>
+<li><code>Ethical adherence — 伦理合规性 — 评估眼科临床试验和基础研究是否遵循赫尔辛基宣言的指标</code></li>
 <li><strong>SCI 写作句型拆解（2 个）</strong>：</li>
-<li>句型 1（痛点引入）：... rarely fail where they are built; they fail where they are deployed.<ul>
-<li>仿写例句：Diagnostic algorithms rarely underperform in controlled clinical trials; they underperform in real-world heterogeneous cohorts.</li>
+<li>句型 1: <em>...are increasingly proposed to assist..., but whether they reproduce... is barely tested.</em> <ul>
+<li>仿写例句: Artificial intelligence tools are increasingly proposed to assist clinical diagnosis, but whether they reproduce the referral biases affecting general ophthalmologists is barely tested.</li>
 </ul>
 </li>
-<li>句型 2（论点阐述）：... is not a property ... can demonstrate once and for all, but a claim requiring ...<ul>
-<li>仿写例句：Safety validation is not a property a medical device can demonstrate once and for all, but a claim requiring continuous, post-market surveillance.</li>
+<li>句型 2: <em>Differences were largest for... and..., principally through downgrading of... rather than reward of...</em><ul>
+<li>仿写例句: Diagnostic discrepancies were largest for early glaucoma and mild diabetic retinopathy, principally through under-staging of subtle structural changes rather than over-diagnosis of healthy eyes.</li>
 </ul>
 </li>
 </ul>
 <hr />
 <h3>4. 🧠 今日 1 分钟小测（巩固吸收）</h3>
-<ul>
-<li><strong>Question</strong>: According to the review, what are the three primary sources of generalization failure in ophthalmic artificial intelligence models?</li>
-<li><strong>Reference Answer</strong>: The three primary sources are: (1) how input data are acquired (including cross-vendor OCT differences, variable image quality, and shortcut learning); (2) differences in population characteristics (including demographic under-representation); and (3) inconsistency in outcome labels (arising from inter-grader disagreement, absence of consensus disease definitions, and reliance on imperfect proxy billing codes).</li>
-</ul>
+<ol>
+<li><strong>Question</strong>: According to this study, what were the two specific domains where author-status information induced the largest scoring differences in LLM evaluations?<br />
+   - <strong>Reference Answer</strong>: Trustworthiness and ethical adherence.</li>
+</ol>
 <h2>⚡ 今日第二篇精选（速览）</h2>
 <ul>
-<li><strong>英文标题</strong>：Current treatment modalities and perceptions of childhood amblyopia treatment worldwide.</li>
-<li><strong>期刊与时间</strong>：The British journal of ophthalmology | 2026 Dec 23</li>
-<li><strong>作者与机构</strong>：Frank A Proudlock et al. Department of Psychology and Vision Sciences, University of Leicester, Leicester, UK.</li>
-<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43234584/">PubMed (PMID: 43234584)</a> | <a href="https://doi.org/10.1136/bjo-2026-330202">DOI</a></li>
-<li><strong>核心发现与关键数据</strong>：本研究通过一项纳入全球80个国家842名临床医生的跨国横断面调查发现，小儿弱视的管理方案存在显著的国际间变异且偏离循证指南。在光学治疗时长上多数情景的四分位间距（IQR）达8周以上；仅38%的临床医生为重度弱视开具每日6小时的遮盖治疗，31%为轻度弱视开具每日2小时遮盖，多数倾向于更高剂量。阿托品仅被5%的受访者选为一线治疗。遮盖疗法被认为具有最高的心理负面影响（中位评分8/10）。</li>
-<li><strong>速览关键词（4 个）</strong>：小儿弱视 (Childhood amblyopia)、遮盖治疗 (Patching therapy)、临床实践变异 (Practice pattern variation)、国际问卷调查 (International survey)</li>
+<li><strong>英文标题</strong>：Diversity of Editorial Boards of Eye Health Journals.</li>
+<li><strong>期刊与时间</strong>：JAMA ophthalmology | 2026 Dec 23</li>
+<li><strong>作者与机构</strong>：Jacqueline Ramke, Philip Turnbull, Eric Lai, et al. (Last author: Matthew J Burton). School of Optometry and Vision Science, University of Auckland, Auckland, New Zealand.</li>
+<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43231468/">PubMed (PMID: 43231468)</a> | <a href="https://doi.org/10.1001/jamaophthalmol.2026.5958">DOI</a></li>
+<li><strong>核心发现与关键数据</strong>：本横断面研究分析了2019年至2024年间124家眼科与验光期刊的8464个编辑职位。研究发现，女性担任编辑的比例从2019年的24.6%稳步上升至2024年的30.5%（年OR值1.06），主编职位中女性比例从9.8%上升至17.9%（年OR值1.18）。然而，来自中低收入国家的学者以及具有多元族裔背景的女性在眼科期刊编辑领导层中依然显著代表性不足，提示提升全球眼科期刊编辑多元化对于更好地反映全球眼疾患者群体的需求至关重要。</li>
+<li><strong>速览关键词</strong>：Editorial board diversity; Gender disparity; Low- and middle-income countries; Ophthalmology journals</li>
 </ul>
     </div>
   </div>
 
   <script>
     const AUDIO_MAP = {"s1": {"us": "audio/2026-12-30/s1_us.mp3", "uk": "audio/2026-12-30/s1_uk.mp3"}, "s2": {"us": "audio/2026-12-30/s2_us.mp3", "uk": "audio/2026-12-30/s2_uk.mp3"}, "s3": {"us": "audio/2026-12-30/s3_us.mp3", "uk": "audio/2026-12-30/s3_uk.mp3"}, "t1": {"us": "audio/2026-12-30/t1_us.mp3", "uk": "audio/2026-12-30/t1_uk.mp3"}, "t2": {"us": "audio/2026-12-30/t2_us.mp3", "uk": "audio/2026-12-30/t2_uk.mp3"}, "t3": {"us": "audio/2026-12-30/t3_us.mp3", "uk": "audio/2026-12-30/t3_uk.mp3"}, "t4": {"us": "audio/2026-12-30/t4_us.mp3", "uk": "audio/2026-12-30/t4_uk.mp3"}, "t5": {"us": "audio/2026-12-30/t5_us.mp3", "uk": "audio/2026-12-30/t5_uk.mp3"}, "t6": {"us": "audio/2026-12-30/t6_us.mp3", "uk": "audio/2026-12-30/t6_uk.mp3"}, "t7": {"us": "audio/2026-12-30/t7_us.mp3", "uk": "audio/2026-12-30/t7_uk.mp3"}, "t8": {"us": "audio/2026-12-30/t8_us.mp3", "uk": "audio/2026-12-30/t8_uk.mp3"}};
-    const SENTENCES = [{"id": "s1", "label": "金句 1", "text": "Deep learning models in ophthalmology rarely fail where they are built; they fail where they are deployed.", "speak": "Deep learning models in ophthalmology rarely fail where they are built; they fail where they are deployed.", "zh": "眼科深度学习模型很少在它们被构建的地方失败；它们在被部署的地方失败。"}, {"id": "s2", "label": "金句 2", "text": "We argue that generalizability is not a property a model can demonstrate once and for all, but a claim requiring continuous, site-specific, subgroup-stratified monitoring.", "speak": "We argue that generalizability is not a property a model can demonstrate once and for all, but a claim requiring continuous, site-specific, subgroup-stratified monitoring.", "zh": "我们认为，泛化性并不是模型能够一劳永逸证明的属性，而是一项需要持续的、特定于站点的、亚组分层的监测的声明。"}, {"id": "s3", "label": "金句 3", "text": "Aggregate AUROC must be supplemented by subgroup-stratified and fairness metrics, calibration, an explicit distinction between frozen and locally adapted evaluation.", "speak": "Aggregate AUROC must be supplemented by subgroup-stratified and fairness metrics, calibration, an explicit distinction between frozen and locally adapted evaluation.", "zh": "总体受试者工作特征曲线下面积必须辅以亚组分层和公平性指标、校准度，以及对冻结评估与本地适应评估的明确区分。"}];
-    const TERMS = [{"id": "t1", "text": "Optical Coherence Tomography", "speak": "Optical Coherence Tomography", "ipa": "/ˈɒptɪkl koʊˈhɪrəns tɒˈmɒɡrəfi/", "zh": "光学相干断层扫描"}, {"id": "t2", "text": "External Validation", "speak": "External Validation", "ipa": "/ɪkˈstɜːrnl ˌvælɪˈdeɪʃn/", "zh": "外部验证"}, {"id": "t3", "text": "Shortcut Learning", "speak": "Shortcut Learning", "ipa": "/ˈʃɔːrtkʌt ˈlɜːrnɪŋ/", "zh": "捷径学习"}, {"id": "t4", "text": "Domain-Adversarial Training", "speak": "Domain-Adversarial Training", "ipa": "/doʊˈmeɪn ədˈvɜːrsəriəl ˈtreɪnɪŋ/", "zh": "领域对抗训练"}, {"id": "t5", "text": "Federated Learning", "speak": "Federated Learning", "ipa": "/ˈfɛdəreɪtɪd ˈlɜːrnɪŋ/", "zh": "联邦学习"}, {"id": "t6", "text": "Subgroup-Stratified Monitoring", "speak": "Subgroup-Stratified Monitoring", "ipa": "/ˈsʌbɡruːp ˈstrætɪfaɪd ˈmɑːnɪtərɪŋ/", "zh": "亚组分层监测"}, {"id": "t7", "text": "Dataset Shift", "speak": "Dataset Shift", "ipa": "/ˈdeɪtəsɛt ʃɪft/", "zh": "数据偏移"}, {"id": "t8", "text": "Childhood Amblyopia", "speak": "Childhood Amblyopia", "ipa": "/ˈtʃaɪldhʊd æmˈbliːoʊpiə/", "zh": "小儿弱视"}];
+    const SENTENCES = [{"id": "s1", "label": "金句 1", "text": "Large language models (LLMs) are increasingly proposed to assist scholarly peer review, but whether they reproduce the status-related biases affecting human reviewers is barely tested.", "speak": "Large language models (L-L-Ms) are increasingly proposed to assist scholarly peer review, but whether they reproduce the status-related biases affecting human reviewers is barely tested.", "zh": "大型语言模型越来越多地被提议用于协助学术同行评议，但它们是否会重现影响人类审稿人的地位相关偏见，几乎未经过测试。"}, {"id": "s2", "label": "金句 2", "text": "Identical abstracts scored higher with higher-ranking information than with lower-ranking information in every model, ranging from a difference of 1.5 points to 5.9 points.", "speak": "Identical abstracts scored higher with higher-ranking information than with lower-ranking information in every model, ranging from a difference of 1.5 points to 5.9 points.", "zh": "在每一个模型中，带有较高排名信息的相同摘要得分均高于带有较低排名信息的信息，差异从1.5分到5.9分不等。"}, {"id": "s3", "label": "金句 3", "text": "Women remain underrepresented in editorial leadership, and researchers from low- and middle-income countries were underrepresented across both editorial boards and editor-in-chief roles.", "speak": "Women remain underrepresented in editorial leadership, and researchers from low- and middle-income countries were underrepresented across both editorial boards and editor-in-chief roles.", "zh": "女性在编辑领导层中仍然代表性不足，且来自中低收入国家的研究人员在编辑委员会和主编职位中均代表性不足。"}];
+    const TERMS = [{"id": "t1", "text": "Large language model (LLM)", "speak": "Large language model", "ipa": "/lɑːrdʒ ˈlæŋɡwɪdʒ ˈmɑːdl/", "zh": "大语言模型 — 用于处理眼科自然语言处理与辅助审稿的人工智能模型"}, {"id": "t2", "text": "Peer review", "speak": "Peer review", "ipa": "/pɪr rɪˈvjuː/", "zh": "同行评议 — 眼科学术期刊评估论文科学性与严谨性的核心流程"}, {"id": "t3", "text": "Cross-sectional study", "speak": "Cross-sectional study", "ipa": "/ˈkrɔːs ˈsekʃənl ˈstʌdi/", "zh": "横断面研究 — 流行病学研究设计，用于分析特定时间点的特征分布"}, {"id": "t4", "text": "Intraclass correlation coefficient (ICC)", "speak": "Intraclass correlation coefficient", "ipa": "/ˌɪntrəˈklæs kərəˈleɪʃən ˌkoʊəˈfɪʃnt/", "zh": "类内相关系数 — 衡量眼科测量方法或模型评分一致性的统计学指标"}, {"id": "t5", "text": "Bland-Altman limits", "speak": "Bland Altman limits", "ipa": "/blænd ˈɔːltmən ˈlɪmɪts/", "zh": "Bland-Altman界限 — 用于评估两种眼科测量方法间一致性偏合的图表法"}, {"id": "t6", "text": "Ethical adherence", "speak": "Ethical adherence", "ipa": "/ˈeθɪkl ədˈhɪrəns/", "zh": "伦理合规性 — 评估眼科研究遵循伦理规范与赫尔辛基宣言的程度"}, {"id": "t7", "text": "Editorial board", "speak": "Editorial board", "ipa": "/ˌedɪˈtɔːriəl bɔːrd/", "zh": "编辑委员会 — 眼科期刊负责审稿决策与学术方向的核心专家团队"}, {"id": "t8", "text": "Gender parity", "speak": "Gender parity", "ipa": "/ˈdʒendər ˈpærəti/", "zh": "性别对等 — 学术领导层中男女比例达到均衡的状态"}];
 
     let accent = "us";
     let rate = 1.0;
