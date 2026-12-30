@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日眼科精选 | 2026-12-30</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .topbar a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .seg button.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sec-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .sentence-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sentence-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .sentence-btn.playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .badge {
+      flex-shrink: 0;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+    .sentence-btn.playing .badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .en-text {
+      font-size: 14px;
+      color: var(--text);
+      display: block;
+    }
+    .zh-text {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+    .terms-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .term-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .term-chip:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .term-chip.playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .ipa {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .term-zh {
+      font-size: 12px;
+      color: #475569;
+    }
+    .article h2 {
+      font-size: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 24px;
+    }
+    .article h3 {
+      font-size: 16px;
+      color: #1e40af;
+      margin-top: 20px;
+    }
+    .article blockquote {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+    }
+    .article code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .article a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .article hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html">← 查看往期全部归档</a>
+      <span class="status" id="status">点击下方任意金句或术语即可跟读</span>
+    </div>
+
+    <div class="hero">
+      <h1>👁️ 眼科人工智能泛化瓶颈与解法：构建持续演进的医学AI</h1>
+      <p>2026-12-30 · 眼科前沿精读与逐句英语发音跟读</p>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <div class="ctrl-group">
+          <div class="seg" role="group" aria-label="口音切换">
+            <button type="button" class="accent-btn active" data-accent="us">US 美音</button>
+            <button type="button" class="accent-btn" data-accent="uk">UK 英音</button>
+          </div>
+          <div class="seg" role="group" aria-label="倍速切换">
+            <button type="button" class="rate-btn" data-rate="0.75">0.75x</button>
+            <button type="button" class="rate-btn" data-rate="0.85">0.85x</button>
+            <button type="button" class="rate-btn active" data-rate="1.0">1.0x</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <button type="button" id="loopBtn" class="btn">🔁 单句循环：关</button>
+          <button type="button" id="playAllBtn" class="btn primary">▶ 连读全部金句</button>
+          <button type="button" id="stopBtn" class="btn">⏹ 停止</button>
+        </div>
+      </div>
+
+      <div class="sec-title">🎙️ 原文金句逐句精听（点击单句精准播放）</div>
+      <div id="sentences"></div>
+
+      <div class="sec-title" style="margin-top:16px;">🔊 核心眼科术语发音（点击即听 · 附 IPA 音标）</div>
+      <div id="terms" class="terms-wrap"></div>
+    </div>
+
+    <div class="card article">
+      <h2>📄 今日精选文献（精读）| 2026-12-30</h2>
+<ul>
+<li><strong>英文标题</strong>：Towards Generalizable Artificial Intelligence in Ophthalmology.</li>
+<li><strong>期刊与时间</strong>：Progress in retinal and eye research | 2026 Dec 24</li>
+<li><strong>作者与机构</strong>：Sean Farrell, Mengyu Wang, Tina Hernandez-Boussard, Joshua D Stein, Sophia Y Wang. Byers Eye Institute, Stanford University, Palo Alto, CA, USA.</li>
+<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43240627/">PubMed (PMID: 43240627)</a> | <a href="https://doi.org/10.1016/j.preteyeres.2026.101558">DOI</a></li>
+</ul>
+<hr />
+<h3>1. 🔬 科研速览与专业洞察（提升专业度）</h3>
+<ul>
+<li><strong>一句话结论（Take-home Message）</strong>：眼科人工智能（AI）模型的泛化失效主要源于输入数据采集差异、人群特征不匹配及结局标签不一致，解决之道在于建立持续的、特定机构的、亚组分层的动态监测与多维度验证体系。</li>
+<li><strong>研究背景与痛点</strong>：深度学习模型在眼科领域往往在构建它们的中心表现优异，但在实际部署时却频繁失效。近期眼科AI系统性回顾显示，仅40.3%（25/62）的研究执行了外部验证，绝大多数已发表的性能估计其泛化能力未经检验。</li>
+<li><strong>核心设计与关键数据</strong>：本叙事性综述深度剖析了泛化失败的三大根源：(1) 输入数据获取方式的差异，如光学相干断层扫描（OCT）的跨厂商差异、图像质量波动和捷径学习；(2) 人群特征差异，涵盖人口统计学代表性不足；(3) 结局标签的不一致，源于阅片者间分歧、青光眼等疾病缺乏共识定义以及对不完美代理指标（如医保账单代码）的依赖。同时，文章系统归纳了当前前沿解法，包括公平感知与领域对抗训练、基础模型、联邦学习、合成数据以及输入与结局的标准化。</li>
+<li><strong>临床转化意义</strong>：颠覆了传统“一次验证、终身有效”的AI监管认知。强调泛化性不是模型能够一劳永逸证明的固有属性，而是一项需要持续进行、基于特定临床站点和亚组分层监测的动态声明，直接指导未来眼科医疗器械的监管合规与临床落地。</li>
+</ul>
+<hr />
+<h3>2. 💡 科研敏感度拆解（提升科研思维）</h3>
+<ul>
+<li><strong>选题与方法亮点</strong>：精准切中当前眼科AI临床转化的“最后一公里”痛点，从数据源头、人群偏倚、标签噪声三个维度构建了闭环分析框架，并严格区分了冻结状态（迁移性）与本地适应（适应性）的评估差异。</li>
+<li><strong>局限性与批判性思考</strong>：作为叙事性综述（Narrative Review），虽然理论框架深刻全面，但缺乏系统性定量荟萃分析（Meta-analysis）来量化不同泛化校正策略在各类眼科影像任务中的实际效能增益。</li>
+<li><strong>延伸课题灵感</strong>：可基于联邦学习架构，设计一项针对多中心OCT设备的糖尿病视网膜病变筛查AI泛化性能及域自适应（Domain Adaptation）的随机对照临床研究。</li>
+</ul>
+<hr />
+<h3>3. 📖 医学英文精读（提升专业英语）</h3>
+<ul>
+<li><strong>原文金句摘录（2–3 句）</strong>：<br />
+  1. Deep learning models in ophthalmology rarely fail where they are built; they fail where they are deployed. （眼科深度学习模型很少在它们被构建的地方失败；它们在被部署的地方失败。）<br />
+  2. We argue that generalizability is not a property a model can demonstrate once and for all, but a claim requiring continuous, site-specific, subgroup-stratified monitoring. （我们认为，泛化性并不是模型能够一劳永逸证明的属性，而是一项需要持续的、特定于站点的、亚组分层的监测的声明。）<br />
+  3. Aggregate AUROC must be supplemented by subgroup-stratified and fairness metrics, calibration, an explicit distinction between frozen and locally adapted evaluation. （总体受试者工作特征曲线下面积必须辅以亚组分层和公平性指标、校准度，以及对冻结评估与本地适应评估的明确区分。）</li>
+<li><strong>核心眼科术语表（7 个）</strong>：</li>
+<li><code>Optical Coherence Tomography (OCT) — 光学相干断层扫描 — 眼科高分辨率断层成像核心技术，跨厂商设备差异常导致AI泛化失效</code></li>
+<li><code>External Validation — 外部验证 — 在独立于建模数据集的新人群与新设备中评估AI模型的泛化性能</code></li>
+<li><code>Shortcut Learning — 捷径学习 — AI模型利用数据中的非因果浅层特征（如伪影）而非真正的病理特征进行分类</code></li>
+<li><code>Domain-Adversarial Training — 领域对抗训练 — 一种旨在消除源域与目标域特征分布差异的机器学习训练策略</code></li>
+<li><code>Federated Learning — 联邦学习 — 在不共享原始患者隐私数据的前提下，多中心协作训练机器学习模型的隐私保护技术</code></li>
+<li><code>Subgroup-Stratified Monitoring — 亚组分层监测 — 针对不同年龄、种族及疾病严重程度等亚组进行的独立性能跟踪评估</code></li>
+<li><code>Dataset Shift — 数据偏移 — 训练集与实际部署测试集之间由于时间、设备或人群变化导致的分布差异</code></li>
+<li><strong>SCI 写作句型拆解（2 个）</strong>：</li>
+<li>句型 1（痛点引入）：... rarely fail where they are built; they fail where they are deployed.<ul>
+<li>仿写例句：Diagnostic algorithms rarely underperform in controlled clinical trials; they underperform in real-world heterogeneous cohorts.</li>
+</ul>
+</li>
+<li>句型 2（论点阐述）：... is not a property ... can demonstrate once and for all, but a claim requiring ...<ul>
+<li>仿写例句：Safety validation is not a property a medical device can demonstrate once and for all, but a claim requiring continuous, post-market surveillance.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3>4. 🧠 今日 1 分钟小测（巩固吸收）</h3>
+<ul>
+<li><strong>Question</strong>: According to the review, what are the three primary sources of generalization failure in ophthalmic artificial intelligence models?</li>
+<li><strong>Reference Answer</strong>: The three primary sources are: (1) how input data are acquired (including cross-vendor OCT differences, variable image quality, and shortcut learning); (2) differences in population characteristics (including demographic under-representation); and (3) inconsistency in outcome labels (arising from inter-grader disagreement, absence of consensus disease definitions, and reliance on imperfect proxy billing codes).</li>
+</ul>
+<h2>⚡ 今日第二篇精选（速览）</h2>
+<ul>
+<li><strong>英文标题</strong>：Current treatment modalities and perceptions of childhood amblyopia treatment worldwide.</li>
+<li><strong>期刊与时间</strong>：The British journal of ophthalmology | 2026 Dec 23</li>
+<li><strong>作者与机构</strong>：Frank A Proudlock et al. Department of Psychology and Vision Sciences, University of Leicester, Leicester, UK.</li>
+<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43234584/">PubMed (PMID: 43234584)</a> | <a href="https://doi.org/10.1136/bjo-2026-330202">DOI</a></li>
+<li><strong>核心发现与关键数据</strong>：本研究通过一项纳入全球80个国家842名临床医生的跨国横断面调查发现，小儿弱视的管理方案存在显著的国际间变异且偏离循证指南。在光学治疗时长上多数情景的四分位间距（IQR）达8周以上；仅38%的临床医生为重度弱视开具每日6小时的遮盖治疗，31%为轻度弱视开具每日2小时遮盖，多数倾向于更高剂量。阿托品仅被5%的受访者选为一线治疗。遮盖疗法被认为具有最高的心理负面影响（中位评分8/10）。</li>
+<li><strong>速览关键词（4 个）</strong>：小儿弱视 (Childhood amblyopia)、遮盖治疗 (Patching therapy)、临床实践变异 (Practice pattern variation)、国际问卷调查 (International survey)</li>
+</ul>
+    </div>
+  </div>
+
+  <script>
+    const AUDIO_MAP = {"s1": {"us": "audio/2026-12-30/s1_us.mp3", "uk": "audio/2026-12-30/s1_uk.mp3"}, "s2": {"us": "audio/2026-12-30/s2_us.mp3", "uk": "audio/2026-12-30/s2_uk.mp3"}, "s3": {"us": "audio/2026-12-30/s3_us.mp3", "uk": "audio/2026-12-30/s3_uk.mp3"}, "t1": {"us": "audio/2026-12-30/t1_us.mp3", "uk": "audio/2026-12-30/t1_uk.mp3"}, "t2": {"us": "audio/2026-12-30/t2_us.mp3", "uk": "audio/2026-12-30/t2_uk.mp3"}, "t3": {"us": "audio/2026-12-30/t3_us.mp3", "uk": "audio/2026-12-30/t3_uk.mp3"}, "t4": {"us": "audio/2026-12-30/t4_us.mp3", "uk": "audio/2026-12-30/t4_uk.mp3"}, "t5": {"us": "audio/2026-12-30/t5_us.mp3", "uk": "audio/2026-12-30/t5_uk.mp3"}, "t6": {"us": "audio/2026-12-30/t6_us.mp3", "uk": "audio/2026-12-30/t6_uk.mp3"}, "t7": {"us": "audio/2026-12-30/t7_us.mp3", "uk": "audio/2026-12-30/t7_uk.mp3"}, "t8": {"us": "audio/2026-12-30/t8_us.mp3", "uk": "audio/2026-12-30/t8_uk.mp3"}};
+    const SENTENCES = [{"id": "s1", "label": "金句 1", "text": "Deep learning models in ophthalmology rarely fail where they are built; they fail where they are deployed.", "speak": "Deep learning models in ophthalmology rarely fail where they are built; they fail where they are deployed.", "zh": "眼科深度学习模型很少在它们被构建的地方失败；它们在被部署的地方失败。"}, {"id": "s2", "label": "金句 2", "text": "We argue that generalizability is not a property a model can demonstrate once and for all, but a claim requiring continuous, site-specific, subgroup-stratified monitoring.", "speak": "We argue that generalizability is not a property a model can demonstrate once and for all, but a claim requiring continuous, site-specific, subgroup-stratified monitoring.", "zh": "我们认为，泛化性并不是模型能够一劳永逸证明的属性，而是一项需要持续的、特定于站点的、亚组分层的监测的声明。"}, {"id": "s3", "label": "金句 3", "text": "Aggregate AUROC must be supplemented by subgroup-stratified and fairness metrics, calibration, an explicit distinction between frozen and locally adapted evaluation.", "speak": "Aggregate AUROC must be supplemented by subgroup-stratified and fairness metrics, calibration, an explicit distinction between frozen and locally adapted evaluation.", "zh": "总体受试者工作特征曲线下面积必须辅以亚组分层和公平性指标、校准度，以及对冻结评估与本地适应评估的明确区分。"}];
+    const TERMS = [{"id": "t1", "text": "Optical Coherence Tomography", "speak": "Optical Coherence Tomography", "ipa": "/ˈɒptɪkl koʊˈhɪrəns tɒˈmɒɡrəfi/", "zh": "光学相干断层扫描"}, {"id": "t2", "text": "External Validation", "speak": "External Validation", "ipa": "/ɪkˈstɜːrnl ˌvælɪˈdeɪʃn/", "zh": "外部验证"}, {"id": "t3", "text": "Shortcut Learning", "speak": "Shortcut Learning", "ipa": "/ˈʃɔːrtkʌt ˈlɜːrnɪŋ/", "zh": "捷径学习"}, {"id": "t4", "text": "Domain-Adversarial Training", "speak": "Domain-Adversarial Training", "ipa": "/doʊˈmeɪn ədˈvɜːrsəriəl ˈtreɪnɪŋ/", "zh": "领域对抗训练"}, {"id": "t5", "text": "Federated Learning", "speak": "Federated Learning", "ipa": "/ˈfɛdəreɪtɪd ˈlɜːrnɪŋ/", "zh": "联邦学习"}, {"id": "t6", "text": "Subgroup-Stratified Monitoring", "speak": "Subgroup-Stratified Monitoring", "ipa": "/ˈsʌbɡruːp ˈstrætɪfaɪd ˈmɑːnɪtərɪŋ/", "zh": "亚组分层监测"}, {"id": "t7", "text": "Dataset Shift", "speak": "Dataset Shift", "ipa": "/ˈdeɪtəsɛt ʃɪft/", "zh": "数据偏移"}, {"id": "t8", "text": "Childhood Amblyopia", "speak": "Childhood Amblyopia", "ipa": "/ˈtʃaɪldhʊd æmˈbliːoʊpiə/", "zh": "小儿弱视"}];
+
+    let accent = "us";
+    let rate = 1.0;
+    let loopSingle = false;
+    let activeEl = null;
+    let activeId = null;
+    let queue = [];
+    let gapTimer = null;
+
+    const audio = new Audio();
+    audio.preservesPitch = true;
+    const statusEl = document.getElementById("status");
+
+    function clearPlaying() {
+      if (activeEl) {
+        activeEl.classList.remove("playing");
+        activeEl = null;
+      }
+    }
+
+    function stopPlayback() {
+      queue = [];
+      if (gapTimer) {
+        clearTimeout(gapTimer);
+        gapTimer = null;
+      }
+      audio.pause();
+      audio.currentTime = 0;
+      clearPlaying();
+      activeId = null;
+    }
+
+    function playItem(id, el, fromQueue = false) {
+      if (!fromQueue) {
+        queue = [];
+        if (gapTimer) {
+          clearTimeout(gapTimer);
+          gapTimer = null;
+        }
+      }
+      const src = AUDIO_MAP[id] && AUDIO_MAP[id][accent];
+      if (!src) {
+        statusEl.textContent = "该条目暂无音频";
+        return;
+      }
+      clearPlaying();
+      activeEl = el;
+      activeId = id;
+      if (el) el.classList.add("playing");
+
+      audio.src = src;
+      audio.playbackRate = rate;
+      audio.preservesPitch = true;
+      audio.play().then(() => {
+        statusEl.textContent = `播放中 · ${accent === "us" ? "美音" : "英音"} · ${rate}x`;
+      }).catch(() => {
+        statusEl.textContent = "请再次点击播放";
+      });
+    }
+
+    audio.addEventListener("ended", () => {
+      if (loopSingle && queue.length === 0 && activeId && activeEl) {
+        gapTimer = setTimeout(() => {
+          if (activeId && activeEl) playItem(activeId, activeEl, false);
+        }, 700);
+        return;
+      }
+      if (queue.length > 0) {
+        const next = queue.shift();
+        gapTimer = setTimeout(() => playItem(next.id, next.el, true), 650);
+        return;
+      }
+      clearPlaying();
+      activeId = null;
+      statusEl.textContent = "播放完成";
+    });
+
+    const sentencesEl = document.getElementById("sentences");
+    const rowEls = [];
+    SENTENCES.forEach((s) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sentence-btn";
+      btn.innerHTML = `
+        <span class="badge">▶ ${s.label || "金句"}</span>
+        <span>
+          <span class="en-text">${s.text}</span>
+          <span class="zh-text">${s.zh || ""}</span>
+        </span>
+      `;
+      btn.addEventListener("click", () => playItem(s.id, btn));
+      sentencesEl.appendChild(btn);
+      rowEls.push(btn);
+    });
+
+    const termsEl = document.getElementById("terms");
+    TERMS.forEach((t) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "term-chip";
+      chip.innerHTML = `
+        <span>🔊</span>
+        <strong>${t.text}</strong>
+        <span class="ipa">${t.ipa || ""}</span>
+        <span class="term-zh">${t.zh || ""}</span>
+      `;
+      chip.addEventListener("click", () => playItem(t.id, chip));
+      termsEl.appendChild(chip);
+    });
+
+    document.querySelectorAll(".accent-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        accent = b.dataset.accent;
+        document.querySelectorAll(".accent-btn").forEach((x) => x.classList.toggle("active", x === b));
+        if (activeId && activeEl && !audio.paused) playItem(activeId, activeEl);
+      });
+    });
+
+    document.querySelectorAll(".rate-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        rate = parseFloat(b.dataset.rate);
+        audio.playbackRate = rate;
+        document.querySelectorAll(".rate-btn").forEach((x) => x.classList.toggle("active", x === b));
+      });
+    });
+
+    const loopBtn = document.getElementById("loopBtn");
+    loopBtn.addEventListener("click", () => {
+      loopSingle = !loopSingle;
+      loopBtn.textContent = loopSingle ? "🔁 单句循环：开" : "🔁 单句循环：关";
+      loopBtn.classList.toggle("active", loopSingle);
+    });
+
+    document.getElementById("playAllBtn").addEventListener("click", () => {
+      stopPlayback();
+      queue = SENTENCES.map((s, i) => ({ id: s.id, el: rowEls[i] }));
+      const first = queue.shift();
+      if (first) playItem(first.id, first.el, true);
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      stopPlayback();
+      statusEl.textContent = "已停止";
+    });
+  </script>
+</body>
+</html>
