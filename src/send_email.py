@@ -1,18 +1,27 @@
 import os
 import smtplib
 from email.header import Header
-from email.mime.application import MIMEApplication
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
-from typing import List
 import markdown
 
 
-def markdown_to_styled_html(md_text: str, date_str: str) -> str:
+def markdown_to_styled_html(md_text: str, date_str: str, reader_url: str, archive_url: str) -> str:
     body_html = markdown.markdown(
         md_text,
         extensions=["extra", "nl2br", "sane_lists"],
     )
+    cta_block = ""
+    if reader_url:
+        cta_block = f"""
+    <div class="cta-box">
+      <div class="cta-title">🎙️ 今日交互式逐句发音跟读网页已生成</div>
+      <div class="cta-desc">每句原文金句与核心眼科术语均配有独立点击按钮，支持 US 美音 / UK 英音切换、0.75x–1.0x 原调变速与单句循环跟读。</div>
+      <a class="cta-btn" href="{reader_url}" target="_blank">▶ 点击打开今日逐句发音精读页</a>
+      <a class="cta-sub" href="{archive_url}" target="_blank">查看往期归档 →</a>
+    </div>
+"""
+
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
@@ -39,7 +48,7 @@ def markdown_to_styled_html(md_text: str, date_str: str) -> str:
     color: #ffffff;
     padding: 16px 20px;
     border-radius: 10px;
-    margin-bottom: 24px;
+    margin-bottom: 18px;
   }}
   .banner h1 {{
     margin: 0;
@@ -50,6 +59,41 @@ def markdown_to_styled_html(md_text: str, date_str: str) -> str:
     margin: 6px 0 0;
     font-size: 13px;
     color: #cbd5e1;
+  }}
+  .cta-box {{
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 16px 18px;
+    margin-bottom: 22px;
+  }}
+  .cta-title {{
+    font-size: 15px;
+    font-weight: 600;
+    color: #1e3a8a;
+  }}
+  .cta-desc {{
+    font-size: 13px;
+    color: #334155;
+    margin: 6px 0 12px;
+  }}
+  .cta-btn {{
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff !important;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    padding: 9px 18px;
+    border-radius: 8px;
+    margin-right: 12px;
+  }}
+  .cta-sub {{
+    display: inline-block;
+    color: #2563eb !important;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 500;
   }}
   h2 {{
     color: #0f172a;
@@ -87,56 +131,42 @@ def markdown_to_styled_html(md_text: str, date_str: str) -> str:
     border-top: 1px solid #e2e8f0;
     margin: 20px 0;
   }}
-  .audio-note {{
-    margin-top: 24px;
-    padding: 12px 16px;
-    background: #f0fdf4;
-    border: 1px solid #bbf7d0;
-    border-radius: 8px;
-    font-size: 13px;
-    color: #166534;
-  }}
 </style>
 </head>
 <body>
   <div class="container">
     <div class="banner">
       <h1>👁️ 每日眼科文献精选与医学英语精读</h1>
-      <p>{date_str} · PubMed 实时核验 · 附美音 / 英音真人神经语音 MP3 附件</p>
+      <p>{date_str} · PubMed 实时核验 · 附专属逐句点击发音网页</p>
     </div>
+    {cta_block}
     {body_html}
-    <div class="audio-note">
-      🎙️ <strong>发音跟读提示</strong>：本邮件附件已包含今日金句与核心眼科术语的 <strong>US 美音（AndrewNeural）</strong> 与 <strong>UK 英音（SoniaNeural）</strong> 真人神经语音 MP3，手机端可直接点开跟读。
-    </div>
   </div>
 </body>
 </html>
 """
 
 
-def send_qq_email(subject: str, md_body: str, date_str: str, attachment_paths: List[str]) -> None:
+def send_qq_email(
+    subject: str,
+    md_body: str,
+    date_str: str,
+    reader_url: str,
+    archive_url: str,
+) -> None:
     qq_email = os.environ["QQ_EMAIL"].strip()
     qq_auth_code = os.environ["QQ_SMTP_AUTH_CODE"].strip()
-    recipient = os.environ.get("RECIPIENT_EMAIL", "llx@jsiec.org").strip()
+    recipient = os.environ["RECIPIENT_EMAIL"].strip()
 
-    msg = MIMEMultipart("mixed")
+    msg = MIMEMultipart("alternative")
     msg["From"] = f"Ophthalmology Daily Digest <{qq_email}>"
     msg["To"] = recipient
     msg["Subject"] = Header(subject, "utf-8")
 
-    html_content = markdown_to_styled_html(md_body, date_str)
+    html_content = markdown_to_styled_html(md_body, date_str, reader_url, archive_url)
     msg.attach(MIMEText(html_content, "html", "utf-8"))
-
-    for path in attachment_paths:
-        if not os.path.exists(path):
-            continue
-        filename = os.path.basename(path)
-        with open(path, "rb") as f:
-            part = MIMEApplication(f.read(), _subtype="mpeg")
-            part.add_header("Content-Disposition", "attachment", filename=filename)
-            msg.attach(part)
 
     with smtplib.SMTP_SSL("smtp.qq.com", 465, timeout=30) as server:
         server.login(qq_email, qq_auth_code)
         server.sendmail(qq_email, [recipient], msg.as_string())
-    print(f"Email successfully delivered to {recipient} with {len(attachment_paths)} MP3 attachments.")
+    print(f"Email successfully delivered with interactive reader link: {reader_url}")
