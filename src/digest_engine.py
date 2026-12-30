@@ -17,7 +17,7 @@ SYSTEM_PROMPT = """你是一位资深眼科临床科学家（Ophthalmology Clini
 
 def generate_digest(candidates: List[Dict], date_str: str) -> Dict:
     api_key = os.environ["GEMINI_API_KEY"]
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
     client = genai.Client(api_key=api_key)
 
     user_prompt = f"""今天日期：{date_str}
