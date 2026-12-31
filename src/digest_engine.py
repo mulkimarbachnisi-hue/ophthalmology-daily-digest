@@ -1,5 +1,6 @@
 import json
 import os
+import time
 from typing import Dict, List
 from google import genai
 from google.genai import types
@@ -14,11 +15,20 @@ SYSTEM_PROMPT = """你是一位资深眼科临床科学家（Ophthalmology Clini
 4. 从候选文献中精选 2 篇最具临床与科研价值的原著（优先 RCT、大型队列、AI 诊断、转化医学、高影响因子期刊）：第 1 篇做深度精读，第 2 篇做核心速览。
 """
 
+FALLBACK_MODELS = [
+    "gemini-3.5-flash-lite",
+    "gemini-3.5-flash",
+    "gemini-2.5-flash-lite",
+    "gemini-2.5-flash",
+]
+
 
 def generate_digest(candidates: List[Dict], date_str: str) -> Dict:
     api_key = os.environ["GEMINI_API_KEY"]
-    model_name = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    primary_model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite").strip()
     client = genai.Client(api_key=api_key)
+
+    models_to_try = [primary_model] + [m for m in FALLBACK_MODELS if m != primary_model]
 
     user_prompt = f"""今天日期：{date_str}
 以下是今天从 PubMed 实时检索并去重后的候选眼科最新文献（均为真实存在、已核验 PMID 与摘要）：
@@ -69,13 +79,34 @@ def generate_digest(candidates: List[Dict], date_str: str) -> Dict:
 要求：terms 数组提供 6–8 个当日文献的核心眼科专业术语（id 依次为 t1 到 t8）。
 """
 
-    response = client.models.generate_content(
-        model=model_name,
-        contents=user_prompt,
-        config=types.GenerateContentConfig(
-            system_instruction=SYSTEM_PROMPT,
-            response_mime_type="application/json",
-            temperature=0.3,
-        ),
-    )
-    return json.loads(response.text)
+    last_error = None
+    retry_waits = [15, 30, 60]
+
+    for model_name in models_to_try:
+        for attempt in range(len(retry_waits) + 1):
+            try:
+                print(f"[Gemini] Calling {model_name} (attempt {attempt + 1})...")
+                response = client.models.generate_content(
+                    model=model_name,
+                    contents=user_prompt,
+                    config=types.GenerateContentConfig(
+                        system_instruction=SYSTEM_PROMPT,
+                        response_mime_type="application/json",
+                        temperature=0.3,
+                    ),
+                )
+                return json.loads(response.text)
+            except Exception as e:
+                last_error = e
+                msg = str(e)
+                print(f"[Gemini] {model_name} failed on attempt {attempt + 1}: {msg}")
+                # Do not retry 404/NOT_FOUND on the same model; move immediately to next fallback model
+                if "404" in msg or "NOT_FOUND" in msg:
+                    break
+                # Retry transient 503/429/timeout errors with backoff
+                if attempt < len(retry_waits):
+                    wait_sec = retry_waits[attempt]
+                    print(f"[Gemini] Transient error; waiting {wait_sec}s before retry...")
+                    time.sleep(wait_sec)
+
+    raise RuntimeError(f"All Gemini models failed after retries. Last error: {last_error}")
