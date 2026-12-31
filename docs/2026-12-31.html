@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日眼科精选 | 2026-12-31</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .topbar a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .seg button.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sec-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .sentence-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sentence-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .sentence-btn.playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .badge {
+      flex-shrink: 0;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+    .sentence-btn.playing .badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .en-text {
+      font-size: 14px;
+      color: var(--text);
+      display: block;
+    }
+    .zh-text {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+    .terms-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .term-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .term-chip:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .term-chip.playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .ipa {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .term-zh {
+      font-size: 12px;
+      color: #475569;
+    }
+    .article h2 {
+      font-size: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 24px;
+    }
+    .article h3 {
+      font-size: 16px;
+      color: #1e40af;
+      margin-top: 20px;
+    }
+    .article blockquote {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+    }
+    .article code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .article a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .article hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html">← 查看往期全部归档</a>
+      <span class="status" id="status">点击下方任意金句或术语即可跟读</span>
+    </div>
+
+    <div class="hero">
+      <h1>👁️ OCT生物标志物助力早期AMD精准分层与进展预测</h1>
+      <p>2026-12-31 · 眼科前沿精读与逐句英语发音跟读</p>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <div class="ctrl-group">
+          <div class="seg" role="group" aria-label="口音切换">
+            <button type="button" class="accent-btn active" data-accent="us">US 美音</button>
+            <button type="button" class="accent-btn" data-accent="uk">UK 英音</button>
+          </div>
+          <div class="seg" role="group" aria-label="倍速切换">
+            <button type="button" class="rate-btn" data-rate="0.75">0.75x</button>
+            <button type="button" class="rate-btn" data-rate="0.85">0.85x</button>
+            <button type="button" class="rate-btn active" data-rate="1.0">1.0x</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <button type="button" id="loopBtn" class="btn">🔁 单句循环：关</button>
+          <button type="button" id="playAllBtn" class="btn primary">▶ 连读全部金句</button>
+          <button type="button" id="stopBtn" class="btn">⏹ 停止</button>
+        </div>
+      </div>
+
+      <div class="sec-title">🎙️ 原文金句逐句精听（点击单句精准播放）</div>
+      <div id="sentences"></div>
+
+      <div class="sec-title" style="margin-top:16px;">🔊 核心眼科术语发音（点击即听 · 附 IPA 音标）</div>
+      <div id="terms" class="terms-wrap"></div>
+    </div>
+
+    <div class="card article">
+      <h2>📄 今日精选文献（精读）| 2026-12-31</h2>
+<ul>
+<li><strong>英文标题</strong>：Qualitative OCT Biomarkers Predict Progression to Geographic Atrophy and Macular Neovascularization in Age-Related Macular Degeneration.</li>
+<li><strong>期刊与时间</strong>：Ophthalmology. Retina | 2026 Dec 29</li>
+<li><strong>作者与机构</strong>：Muhammad Usman Jamil, Kwang Min Woo, Luisa S M Mendonça, Antonio Yaghy, Abdul Rhman Hassan, Caroline R Baumal；New England Eye Center, Tufts University, Boston, MA</li>
+<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43254334/">PubMed (PMID: 43254334)</a> | <a href="https://doi.org/10.1016/j.oret.2026.12.020">DOI</a></li>
+</ul>
+<hr />
+<h3>1. 🔬 科研速览与专业洞察（提升专业度）</h3>
+<ul>
+<li><strong>一句话结论（Take-home Message）</strong>：基线SD-OCT的定性及定量生物标志物（如双层征、视网膜下高反射物质及玻璃膜疣体积）能够独立且精准地预测早期及中期年龄相关性黄斑变性（AMD）向地理性萎缩（GA）或渗出性黄斑新生血管（MNV）的长期进展风险。</li>
+<li><strong>研究背景与痛点</strong>：早期与中期AMD向终末期视力威胁型病变（GA或MNV）转化的危险因素众多，但既往研究多存在重叠病因与影像学特征的干扰，缺乏严格的多变量分析来筛选真正独立的预测因子。</li>
+<li><strong>核心设计与关键数据</strong>：本研究为单中心回顾性队列研究，纳入730只患眼（535例患者），通过基线光谱域OCT（SD-OCT）评估12项二分类定性生物标志物及1项阈值定量生物标志物。多变量Cox比例风险回归显示：8种生物标志物（包括薄双层征、钙化玻璃膜疣、光感受器层下沉、直径&lt;250 μm的高透射缺陷等）是GA或大型高透射缺陷（hyperTDs）的独立预测因子；5种生物标志物（包括厚双层征、眼底高反射灶iHRF、视网膜下高反射物质等）是MNV的独立预测因子。模型表现优异（GA模型C-index 0.790，校正后0.760；MNV模型C-index 0.715，校正后0.687）。</li>
+<li><strong>临床转化意义</strong>：为临床医生利用常规获得的SD-OCT影像对早期/中期AMD患者进行长期的个性化风险分层提供了强有力的工具，有助于优化临床试验的患者入组和干预时机。</li>
+</ul>
+<hr />
+<h3>2. 💡 科研敏感度拆解（提升科研思维）</h3>
+<ul>
+<li><strong>选题与方法亮点</strong>：本研究抓住了多模态影像数据在疾病转化预测中的痛点，采用严谨的单中心大样本回顾性队列设计，并运用多变量Cox回归模型排除了混杂因素，同时报告了乐观度校正的C-index，统计学方法学规范。</li>
+<li><strong>局限性与批判性思考</strong>：研究为回顾性设计，存在潜在的选择偏倚；且样本来自单一三级转诊中心，结论的外部普适性仍需前瞻性多中心队列的严格验证。</li>
+<li><strong>延伸课题灵感</strong>：未来可结合人工智能（深度学习）自动分割技术，将这些高危OCT生物标志物纳入自动化、实时的多模态纵向预测算法中。</li>
+</ul>
+<hr />
+<h3>3. 📖 医学英文精读（提升专业英语）</h3>
+<ul>
+<li><strong>原文金句摘录（2–3 句）</strong>：<br />
+  1. "Numerous optical coherence tomography (OCT) biomarkers have been identified as risk factors for progression of early and intermediate age-related macular degeneration (AMD) to geographic atrophy (GA) and exudative macular neovascularization (MNV)."（众多光学相干断层扫描生物标志物已被确定为早期和中期年龄相关性黄斑变性向地理性萎缩和渗出性黄斑新生血管进展的危险因素。）<br />
+  2. "Qualitative, readily interpretable SD-OCT features showed potential for long-term risk stratification for progression to GA or exudative MNV, with predictive performance comparable to that reported for more complex models in the literature."（定性的、易于解释的光谱域OCT特征显示出对进展为GA或渗出性MNV进行长期风险分层的潜力，其预测性能与文献中报告的更复杂模型相当。）</li>
+<li><strong>核心眼科术语表（7 个）</strong>：</li>
+<li><code>Geographic Atrophy (GA) — 地理性萎缩 — 晚期干性AMD的表现，以视网膜色素上皮和光感受器细胞局灶性丧失为特征。</code></li>
+<li><code>Macular Neovascularization (MNV) — 黄斑新生血管 — 渗出性AMD的核心病理改变，对应CNV。</code></li>
+<li><code>Spectral-Domain OCT (SD-OCT) — 光谱域光学相干断层扫描 — 高分辨率眼底断层成像技术。</code></li>
+<li><code>Double-Layer Sign (DLS) — 双层征 — RPE与其下方高反射病变分离形成的双重反射带。</code></li>
+<li><code>Intraretinal Hyperreflective Foci (iHRF) — 视网膜内高反射灶 — 常提示炎症或细胞迁移的危险影像学标志。</code></li>
+<li><code>Pigment Epithelial Detachment (PED) — 色素上皮脱离 — RPE层与其下方Bruch膜分离的结构。</code></li>
+<li><code>Hypertransmission Defects (hyperTDs) — 高透射缺陷 — OCT下方脉络膜信号增强区域，常对应RPE萎缩。</code></li>
+<li><strong>SCI 写作句型拆解（2 个）</strong>：</li>
+<li><em>句型模板 1</em>：Multivariate Cox proportional-hazards regression quantified risk, and model performance was assessed with... <ul>
+<li><em>仿例句</em>：Multivariate Cox proportional-hazards regression quantified risk, and model performance was assessed with the concordance index and time-dependent ROC curves.</li>
+</ul>
+</li>
+<li><em>句型模板 2</em>：Given the retrospective study design and associated limitations, these findings should be considered hypothesis-generating... <ul>
+<li><em>仿例句</em>：Given the retrospective study design and associated limitations, these findings should be considered hypothesis-generating and warrant validation in prospective cohorts.</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h3>4. 🧠 今日 1 分钟小测（巩固吸收）</h3>
+<ol>
+<li>Question: Which of the following SD-OCT biomarkers was identified as an independent predictor specifically for geographic atrophy (GA) or large hypertransmission defects, but not for MNV in this study? (A) Subretinal hyperreflective material (B) Thin double-layer sign (C) Hyporeflective core within drusen (D) Drusen volume in a 5 mm circle &gt;= 0.03 mm3<br />
+   - <em>参考答案</em>：(B) 薄双层征（Thin double-layer sign）。</li>
+</ol>
+<h2>⚡ 今日第二篇精选（速览）</h2>
+<ul>
+<li><strong>英文标题</strong>：Retinoblastoma Occurs More Frequently in Boys than Girls: Evidence from Two Independent Worldwide Cohorts Including 9,913 Children.</li>
+<li><strong>期刊与时间</strong>：Ophthalmology | 2026 Dec 29</li>
+<li><strong>作者与机构</strong>：Global Retinoblastoma Study Group</li>
+<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43254239/">PubMed (PMID: 43254239)</a> | <a href="https://doi.org/10.1016/j.ophtha.2026.12.029">DOI</a></li>
+<li><strong>核心发现与关键数据</strong>：<br />
+  1. 本研究利用包含全球134个国家5562名儿童的主队列及130个国家4351名儿童的验证队列，评估了视网膜母细胞瘤（Rb）的发病率性别差异。<br />
+  2. 经联合国全球出生人口性别比校正后发现，男孩的Rb发病率显著高于女孩（发病率比 IRR = 1.12, 95% CI 1.06-1.18, P &lt; 0.001），且男孩更常出现眼外扩展（IRR = 1.21, P = 0.03）。<br />
+  3. 该结果在验证队列中得到完全重现（发病率 IRR = 1.12, P = 0.002；眼外扩展 IRR = 1.33, P = 0.03），挑战了长期以来关于该病男女发病率相等的传统假设。</li>
+<li><strong>速览关键词（4 个）</strong>：<code>Retinoblastoma (视网膜母细胞瘤)</code>、<code>Sex disparity (性别差异)</code>、<code>Incidence rate ratio (发病率比)</code>、<code>Extraocular extension (眼外扩展)</code></li>
+</ul>
+    </div>
+  </div>
+
+  <script>
+    const AUDIO_MAP = {"s1": {"us": "audio/2026-12-31/s1_us.mp3", "uk": "audio/2026-12-31/s1_uk.mp3"}, "s2": {"us": "audio/2026-12-31/s2_us.mp3", "uk": "audio/2026-12-31/s2_uk.mp3"}, "s3": {"us": "audio/2026-12-31/s3_us.mp3", "uk": "audio/2026-12-31/s3_uk.mp3"}, "t1": {"us": "audio/2026-12-31/t1_us.mp3", "uk": "audio/2026-12-31/t1_uk.mp3"}, "t2": {"us": "audio/2026-12-31/t2_us.mp3", "uk": "audio/2026-12-31/t2_uk.mp3"}, "t3": {"us": "audio/2026-12-31/t3_us.mp3", "uk": "audio/2026-12-31/t3_uk.mp3"}, "t4": {"us": "audio/2026-12-31/t4_us.mp3", "uk": "audio/2026-12-31/t4_uk.mp3"}, "t5": {"us": "audio/2026-12-31/t5_us.mp3", "uk": "audio/2026-12-31/t5_uk.mp3"}, "t6": {"us": "audio/2026-12-31/t6_us.mp3", "uk": "audio/2026-12-31/t6_uk.mp3"}, "t7": {"us": "audio/2026-12-31/t7_us.mp3", "uk": "audio/2026-12-31/t7_uk.mp3"}, "t8": {"us": "audio/2026-12-31/t8_us.mp3", "uk": "audio/2026-12-31/t8_uk.mp3"}};
+    const SENTENCES = [{"id": "s1", "label": "金句 1", "text": "Numerous optical coherence tomography (OCT) biomarkers have been identified as risk factors for progression of early and intermediate age-related macular degeneration (AMD) to geographic atrophy (GA) and exudative macular neovascularization (MNV).", "speak": "Numerous optical coherence tomography O-C-T biomarkers have been identified as risk factors for progression of early and intermediate age-related macular degeneration A-M-D to geographic atrophy G-A and exudative macular neovascularization M-N-V.", "zh": "众多光学相干断层扫描生物标志物已被确定为早期和中期年龄相关性黄斑变性向地理性萎缩和渗出性黄斑新生血管进展的危险因素。"}, {"id": "s2", "label": "金句 2", "text": "Qualitative, readily interpretable SD-OCT features showed potential for long-term risk stratification for progression to GA or exudative MNV, with predictive performance comparable to that reported for more complex models in the literature.", "speak": "Qualitative, readily interpretable S-D-O-C-T features showed potential for long-term risk stratification for progression to G-A or exudative M-N-V, with predictive performance comparable to that reported for more complex models in the literature.", "zh": "定性的、易于解释的光谱域OCT特征显示出对进展为GA或渗出性MNV进行长期风险分层的潜力，其预测性能与文献中报告的更复杂模型相当。"}, {"id": "s3", "label": "金句 3", "text": "After adjustment, boys had a higher incidence of Rb than girls and more frequent extraocular extension, whereas lag time and laterality did not differ by sex.", "speak": "After adjustment, boys had a higher incidence of R-b than girls and more frequent extraocular extension, whereas lag time and laterality did not differ by sex.", "zh": "经调整后，男孩的Rb发病率高于女孩且眼外扩展更常见，而潜伏期和发病侧别在性别间无显著差异。"}];
+    const TERMS = [{"id": "t1", "text": "Geographic Atrophy (GA)", "speak": "Geographic Atrophy", "ipa": "/ˌdʒiːəˈɡræfɪk ˈætrəfi/", "zh": "地理性萎缩 — 晚期干性AMD特征"}, {"id": "t2", "text": "Macular Neovascularization (MNV)", "speak": "Macular Neovascularization", "ipa": "/ˈmækjʊlər ˌniːoʊˌvæskjʊləraɪˈzeɪʃən/", "zh": "黄斑新生血管 — 渗出性AMD核心病理"}, {"id": "t3", "text": "Spectral-Domain OCT (SD-OCT)", "speak": "Spectral-Domain O-C-T", "ipa": "/ˈspɛktrəl dəˈmeɪn oʊ siː tiː/", "zh": "光谱域光学相干断层扫描 — 高分辨率影像学工具"}, {"id": "t4", "text": "Double-Layer Sign (DLS)", "speak": "Double-Layer Sign", "ipa": "/ˈdʌbəl ˈleɪər saɪn/", "zh": "双层征 — RPE与其下方分离形成的反射带"}, {"id": "t5", "text": "Intraretinal Hyperreflective Foci (iHRF)", "speak": "Intraretinal Hyperreflective Foci", "ipa": "/ˌɪntrəˈrɛtɪnəl ˌhaɪpərrɪˈflɛktɪv ˈfoʊsaɪ/", "zh": "视网膜内高反射灶 — 提示炎症与细胞迁移"}, {"id": "t6", "text": "Pigment Epithelial Detachment (PED)", "speak": "Pigment Epithelial Detachment", "ipa": "/ˈpɪɡmənt ˌɛpɪˈθiːliəl dɪˈtætʃmənt/", "zh": "色素上皮脱离 — RPE与Bruch膜分离结构"}, {"id": "t7", "text": "Retinoblastoma (Rb)", "speak": "Retinoblastoma", "ipa": "/ˌrɛtɪnoʊblæˈstoʊmə/", "zh": "视网膜母细胞瘤 — 儿童最常见的眼内恶性肿瘤"}, {"id": "t8", "text": "Incidence Rate Ratio (IRR)", "speak": "Incidence Rate Ratio", "ipa": "/ˈɪnsɪdəns reɪt ˈreɪʃioʊ/", "zh": "发病率比 — 流行病学比较不同群体发病率的指标"}];
+
+    let accent = "us";
+    let rate = 1.0;
+    let loopSingle = false;
+    let activeEl = null;
+    let activeId = null;
+    let queue = [];
+    let gapTimer = null;
+
+    const audio = new Audio();
+    audio.preservesPitch = true;
+    const statusEl = document.getElementById("status");
+
+    function clearPlaying() {
+      if (activeEl) {
+        activeEl.classList.remove("playing");
+        activeEl = null;
+      }
+    }
+
+    function stopPlayback() {
+      queue = [];
+      if (gapTimer) {
+        clearTimeout(gapTimer);
+        gapTimer = null;
+      }
+      audio.pause();
+      audio.currentTime = 0;
+      clearPlaying();
+      activeId = null;
+    }
+
+    function playItem(id, el, fromQueue = false) {
+      if (!fromQueue) {
+        queue = [];
+        if (gapTimer) {
+          clearTimeout(gapTimer);
+          gapTimer = null;
+        }
+      }
+      const src = AUDIO_MAP[id] && AUDIO_MAP[id][accent];
+      if (!src) {
+        statusEl.textContent = "该条目暂无音频";
+        return;
+      }
+      clearPlaying();
+      activeEl = el;
+      activeId = id;
+      if (el) el.classList.add("playing");
+
+      audio.src = src;
+      audio.playbackRate = rate;
+      audio.preservesPitch = true;
+      audio.play().then(() => {
+        statusEl.textContent = `播放中 · ${accent === "us" ? "美音" : "英音"} · ${rate}x`;
+      }).catch(() => {
+        statusEl.textContent = "请再次点击播放";
+      });
+    }
+
+    audio.addEventListener("ended", () => {
+      if (loopSingle && queue.length === 0 && activeId && activeEl) {
+        gapTimer = setTimeout(() => {
+          if (activeId && activeEl) playItem(activeId, activeEl, false);
+        }, 700);
+        return;
+      }
+      if (queue.length > 0) {
+        const next = queue.shift();
+        gapTimer = setTimeout(() => playItem(next.id, next.el, true), 650);
+        return;
+      }
+      clearPlaying();
+      activeId = null;
+      statusEl.textContent = "播放完成";
+    });
+
+    const sentencesEl = document.getElementById("sentences");
+    const rowEls = [];
+    SENTENCES.forEach((s) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sentence-btn";
+      btn.innerHTML = `
+        <span class="badge">▶ ${s.label || "金句"}</span>
+        <span>
+          <span class="en-text">${s.text}</span>
+          <span class="zh-text">${s.zh || ""}</span>
+        </span>
+      `;
+      btn.addEventListener("click", () => playItem(s.id, btn));
+      sentencesEl.appendChild(btn);
+      rowEls.push(btn);
+    });
+
+    const termsEl = document.getElementById("terms");
+    TERMS.forEach((t) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "term-chip";
+      chip.innerHTML = `
+        <span>🔊</span>
+        <strong>${t.text}</strong>
+        <span class="ipa">${t.ipa || ""}</span>
+        <span class="term-zh">${t.zh || ""}</span>
+      `;
+      chip.addEventListener("click", () => playItem(t.id, chip));
+      termsEl.appendChild(chip);
+    });
+
+    document.querySelectorAll(".accent-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        accent = b.dataset.accent;
+        document.querySelectorAll(".accent-btn").forEach((x) => x.classList.toggle("active", x === b));
+        if (activeId && activeEl && !audio.paused) playItem(activeId, activeEl);
+      });
+    });
+
+    document.querySelectorAll(".rate-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        rate = parseFloat(b.dataset.rate);
+        audio.playbackRate = rate;
+        document.querySelectorAll(".rate-btn").forEach((x) => x.classList.toggle("active", x === b));
+      });
+    });
+
+    const loopBtn = document.getElementById("loopBtn");
+    loopBtn.addEventListener("click", () => {
+      loopSingle = !loopSingle;
+      loopBtn.textContent = loopSingle ? "🔁 单句循环：开" : "🔁 单句循环：关";
+      loopBtn.classList.toggle("active", loopSingle);
+    });
+
+    document.getElementById("playAllBtn").addEventListener("click", () => {
+      stopPlayback();
+      queue = SENTENCES.map((s, i) => ({ id: s.id, el: rowEls[i] }));
+      const first = queue.shift();
+      if (first) playItem(first.id, first.el, true);
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      stopPlayback();
+      statusEl.textContent = "已停止";
+    });
+  </script>
+</body>
+</html>
