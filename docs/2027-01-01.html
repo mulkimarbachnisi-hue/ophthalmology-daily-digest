@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>每日眼科精选 | 2027-01-01</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #2563eb;
+      --primary-soft: #eff6ff;
+      --accent: #0f172a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 16px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      line-height: 1.7;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 13px;
+    }
+    .topbar a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 20px 24px;
+      border-radius: 14px;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0;
+      font-size: 20px;
+      line-height: 1.4;
+    }
+    .hero p {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 18px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+    .ctrl-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      padding: 5px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--muted);
+    }
+    .seg button.active {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--text);
+      padding: 5px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+      font-weight: 600;
+    }
+    .btn.active {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+      font-weight: 600;
+    }
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .sec-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 10px;
+    }
+    .sentence-btn {
+      width: 100%;
+      text-align: left;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .sentence-btn:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .sentence-btn.playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
+    }
+    .badge {
+      flex-shrink: 0;
+      background: #e2e8f0;
+      color: #0f172a;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      margin-top: 2px;
+    }
+    .sentence-btn.playing .badge {
+      background: var(--primary);
+      color: #ffffff;
+    }
+    .en-text {
+      font-size: 14px;
+      color: var(--text);
+      display: block;
+    }
+    .zh-text {
+      font-size: 13px;
+      color: var(--muted);
+      display: block;
+      margin-top: 4px;
+    }
+    .terms-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .term-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+    .term-chip:hover {
+      border-color: #93c5fd;
+      background: #f8fbff;
+    }
+    .term-chip.playing {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .ipa {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .term-zh {
+      font-size: 12px;
+      color: #475569;
+    }
+    .article h2 {
+      font-size: 18px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 6px;
+      margin-top: 24px;
+    }
+    .article h3 {
+      font-size: 16px;
+      color: #1e40af;
+      margin-top: 20px;
+    }
+    .article blockquote {
+      border-left: 4px solid var(--primary);
+      background: var(--primary-soft);
+      margin: 12px 0;
+      padding: 10px 14px;
+      border-radius: 0 8px 8px 0;
+    }
+    .article code {
+      background: #f1f5f9;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+    .article a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .article hr {
+      border: none;
+      border-top: 1px solid var(--border);
+      margin: 20px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a href="index.html">← 查看往期全部归档</a>
+      <span class="status" id="status">点击下方任意金句或术语即可跟读</span>
+    </div>
+
+    <div class="hero">
+      <h1>👁️ 超长眼轴人工晶状体计算与多模态OCT眼前节肿瘤评估前沿</h1>
+      <p>2027-01-01 · 眼科前沿精读与逐句英语发音跟读</p>
+    </div>
+
+    <div class="card">
+      <div class="controls">
+        <div class="ctrl-group">
+          <div class="seg" role="group" aria-label="口音切换">
+            <button type="button" class="accent-btn active" data-accent="us">US 美音</button>
+            <button type="button" class="accent-btn" data-accent="uk">UK 英音</button>
+          </div>
+          <div class="seg" role="group" aria-label="倍速切换">
+            <button type="button" class="rate-btn" data-rate="0.75">0.75x</button>
+            <button type="button" class="rate-btn" data-rate="0.85">0.85x</button>
+            <button type="button" class="rate-btn active" data-rate="1.0">1.0x</button>
+          </div>
+        </div>
+        <div class="ctrl-group">
+          <button type="button" id="loopBtn" class="btn">🔁 单句循环：关</button>
+          <button type="button" id="playAllBtn" class="btn primary">▶ 连读全部金句</button>
+          <button type="button" id="stopBtn" class="btn">⏹ 停止</button>
+        </div>
+      </div>
+
+      <div class="sec-title">🎙️ 原文金句逐句精听（点击单句精准播放）</div>
+      <div id="sentences"></div>
+
+      <div class="sec-title" style="margin-top:16px;">🔊 核心眼科术语发音（点击即听 · 附 IPA 音标）</div>
+      <div id="terms" class="terms-wrap"></div>
+    </div>
+
+    <div class="card article">
+      <h2>📄 今日精选文献（精读）| 2027-01-01</h2>
+<ul>
+<li><strong>英文标题</strong>：Accuracy of Intraocular Lens Power Calculation Formulas and Axial Length Adjustments in Eyes With Axial Length of 35 mm or Longer.</li>
+<li><strong>期刊与时间</strong>：American journal of ophthalmology (2026 Dec 31)</li>
+<li><strong>作者与机构</strong>：Xiaohang Xie, Yashi Jing, Haowen Lin, Guang Liu, Jiaqing Zhang, Lixia Luo (State Key Laboratory of Ophthalmology, Zhongshan Ophthalmic Center, Sun Yat-sen University, China)</li>
+<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43263407/">PubMed (PMID: 43263407)</a> | <a href="https://doi.org/10.1016/j.ajo.2026.12.022">DOI</a></li>
+</ul>
+<hr />
+<h3>1. 🔬 科研速览与专业洞察（提升专业度）</h3>
+<ul>
+<li><strong>一句话结论（Take-home Message）</strong>：在眼轴长度≥35.00毫米的极高度近视眼中，H1-WK1、LISA和Cooke K6公式展现出最低的预测误差，而多种公式在负度数IOL亚组中随度数降低表现出更显著的远视漂移趋势。</li>
+<li><strong>研究背景与痛点</strong>：随着高度近视发病率攀升，眼轴长度（AL）≥35.00 mm的超长眼轴白内障患者日益增多。传统人工晶状体（IOL）计算公式在该极端眼轴下常面临巨大的远视预测误差，且王-科（Wang-Koch）等多种眼轴调整方法的适用性缺乏系统性的大样本对比。</li>
+<li><strong>核心设计与关键数据</strong>：本研究纳入了113眼（98例患者，其中90眼植入了负度数IOL），对比了7种新一代公式（Barrett Universal II, Cooke K6, EVO 2.0, Hoffer QST, LISA, PEARL-DGS, Zhu-Lu）以及4种传统公式在不同眼轴调整方法（无调整、WK1、WK2、WKn、CMAL）下的表现。结果显示，Holladay 1-WK1 (H1-WK1)、LISA和Cooke K6的均方根绝对误差（RMSAE）最低，分别为0.52 D、0.53 D和0.56 D。</li>
+<li><strong>临床转化意义</strong>：为超长眼轴白内障屈光手术提供了精准的公式选择指南（推荐使用H1-WK1、LISA或Cooke K6），并提示临床医师在处理极度负度数IOL时需警惕远视漂移，推动了高度近视精准屈光白内障手术的发展。</li>
+</ul>
+<hr />
+<h3>2. 💡 科研敏感度拆解（提升科研思维）</h3>
+<ul>
+<li><strong>选题与方法亮点</strong>：聚焦“超长眼轴（≥35 mm）”这一临床难点与盲区，不仅纳入了最新一代的AI与光线追踪公式，还严格分层评估了负度数IOL亚组，具有极高的临床实用价值。</li>
+<li><strong>局限性与批判性思考</strong>：研究为回顾性设计，且部分极极端眼轴病例样本量在亚组分析中受限；未完全纳入术后长期囊袋收缩导致的有效晶状体位置（ELP）漂移变量。</li>
+<li><strong>延伸课题灵感</strong>：未来可结合AI深度学习架构，开发专针对超长眼轴及后巩膜葡萄肿形态的个性化晶状体有效位置预测模型。</li>
+</ul>
+<hr />
+<h3>3. 📖 医学英文精读（提升专业英语）</h3>
+<ul>
+<li><strong>原文金句摘录（2–3 句）</strong>：<br />
+  1. All new-generation formulas showed a hyperopic mean prediction error (PE), from +0.08 D (Cooke K6) and +0.09 D (LISA) to +0.40 D (Hoffer QST).<br />
+  （所有新一代公式均表现出远视性质的平均预测误差，从+0.08D和+0.09D一直到+0.40D。）<br />
+  2. For traditional formulas, WK1 brought the mean PE closest to zero; WK2 and WKn produced myopic errors, whereas CMAL left hyperopic errors.<br />
+  （对于传统公式，WK1使平均预测误差最接近于零；WK2和WKn产生了近视误差，而CMAL则留下了远视误差。）<br />
+  3. In eyes with AL ≥35 mm, H1-WK1, LISA, and Cooke K6 had the lowest prediction errors.<br />
+  （在眼轴长度≥35毫米的眼中，H1-WK1、LISA和Cooke K6具有最低的预测误差。）</li>
+<li><strong>核心眼科术语表（5–8 个）</strong>：</li>
+<li><code>Axial Length (AL) — 眼轴长度 — 测量自角膜顶点至视网膜色素上皮层的物理距离</code></li>
+<li><code>Intraocular Lens (IOL) Power Calculation — 人工晶状体度数计算 — 白内障术前预测屈光状态的核心计算过程</code></li>
+<li><code>Prediction Error (PE) — 预测误差 — 术后实际屈光度减去公式预测屈光度的差值</code></li>
+<li><code>Root-Mean-Square Absolute Error (RMSAE) — 均方根绝对误差 — 评估IOL计算公式准确性的核心统计指标</code></li>
+<li><code>Negative-Power IOL — 负度数人工晶状体 — 专门用于极度近视或超长眼轴以矫正高度屈光不正的特殊晶状体</code></li>
+<li><code>Dermoepidermal Junction (DEJ) — 基底膜带 / 真皮表皮连接处 — 病理学与影像学中评估肿瘤侵袭深度的重要解剖标志</code></li>
+<li><code>Basal Cell Carcinoma (BCC) — 基底细胞癌 — 眼睑及眼周最常见的恶性肿瘤</code></li>
+<li><code>Swept-Source Optical Coherence Technology (SS-OCT) — 扫频光源光学相干断层扫描 — 具有高速与深穿透特性的前沿眼科影像技术</code></li>
+<li><strong>SCI 写作句型拆解（2 个）</strong>：</li>
+<li>句型1（机制与结果描述）：<code>All [new-generation/traditional] formulas showed a [hyperopic/myopic] mean prediction error (PE), ranging from [...] to [...].</code> 仿写：All evaluation metrics showed a progressive decrease, ranging from 0.85 to 0.42.</li>
+<li>句型2（方法学对比）：<code>For traditional formulas, [Adjustment method] brought the mean PE closest to zero; [Method B] produced [type] errors, whereas [Method C] left [type] errors.</code> 仿写：For baseline adjustment, method A brought the bias closest to zero; method B produced overestimation, whereas method C left underestimation.</li>
+</ul>
+<hr />
+<h3>4. 🧠 今日 1 分钟小测（巩固吸收）</h3>
+<ol>
+<li><strong>Question</strong>: In eyes with an extreme axial length of 35 mm or longer, which three formulas demonstrated the lowest root-mean-square absolute errors (RMSAE) in this study?<br />
+<em>Reference Answer</em>: Holladay 1-WK1 (H1-WK1), LISA, and Cooke K6.</li>
+</ol>
+<h2>⚡ 今日第二篇精选（速览）</h2>
+<ul>
+<li><strong>英文标题</strong>：Assessment of periocular basal cell carcinoma by in vivo multibeam optical coherence tomography.</li>
+<li><strong>期刊与时间</strong>：The British journal of ophthalmology (2026 Dec 31)</li>
+<li><strong>作者与机构</strong>：Marcus Tegnér, Josefine Bunke, Maria Malmsjö et al. (Department of Ophthalmology, Lund University, Sweden)</li>
+<li><strong>真实溯源</strong>：<a href="https://pubmed.ncbi.nlm.nih.gov/43263613/">PubMed (PMID: 43263613)</a> | <a href="https://doi.org/10.1016/j.ajo.2026.12.012">DOI</a></li>
+<li><strong>核心发现与关键数据</strong>：本研究评估了21例眼周基底细胞癌（BCC）患者采用新型多通道扫频光学相干断层扫描（multibeam SS-OCT）进行术前活体成像的表现。研究发现，OCT能清晰可视化正常眼睑解剖结构，所有BCC病灶中均可识别出与组织病理学肿瘤巢相对应的低反射肿瘤结节。基底膜带（DEJ）中断的检测敏感度高达95%，动态OCT成功检出48%病灶的血管紊乱，展示了其在非侵入性肿瘤边界勾画与术前规划方面的巨大转化潜力。</li>
+<li><strong>速览关键词（3–4 个）</strong>：Multibeam OCT；Periocular Basal Cell Carcinoma；Dermoepidermal Junction；Non-invasive Imaging</li>
+</ul>
+    </div>
+  </div>
+
+  <script>
+    const AUDIO_MAP = {"s1": {"us": "audio/2027-01-01/s1_us.mp3", "uk": "audio/2027-01-01/s1_uk.mp3"}, "s2": {"us": "audio/2027-01-01/s2_us.mp3", "uk": "audio/2027-01-01/s2_uk.mp3"}, "s3": {"us": "audio/2027-01-01/s3_us.mp3", "uk": "audio/2027-01-01/s3_uk.mp3"}, "t1": {"us": "audio/2027-01-01/t1_us.mp3", "uk": "audio/2027-01-01/t1_uk.mp3"}, "t2": {"us": "audio/2027-01-01/t2_us.mp3", "uk": "audio/2027-01-01/t2_uk.mp3"}, "t3": {"us": "audio/2027-01-01/t3_us.mp3", "uk": "audio/2027-01-01/t3_uk.mp3"}, "t4": {"us": "audio/2027-01-01/t4_us.mp3", "uk": "audio/2027-01-01/t4_uk.mp3"}, "t5": {"us": "audio/2027-01-01/t5_us.mp3", "uk": "audio/2027-01-01/t5_uk.mp3"}, "t6": {"us": "audio/2027-01-01/t6_us.mp3", "uk": "audio/2027-01-01/t6_uk.mp3"}, "t7": {"us": "audio/2027-01-01/t7_us.mp3", "uk": "audio/2027-01-01/t7_uk.mp3"}};
+    const SENTENCES = [{"id": "s1", "label": "金句 1", "text": "All new-generation formulas showed a hyperopic mean prediction error (PE), from +0.08 D (Cooke K6) and +0.09 D (LISA) to +0.40 D (Hoffer QST).", "speak": "All new-generation formulas showed a hyperopic mean prediction error (P-E), from plus zero point zero eight D to plus zero point four zero D.", "zh": "所有新一代公式均表现出远视性质的平均预测误差，从+0.08D和+0.09D一直到+0.40D。"}, {"id": "s2", "label": "金句 2", "text": "For traditional formulas, WK1 brought the mean PE closest to zero; WK2 and WKn produced myopic errors, whereas CMAL left hyperopic errors.", "speak": "For traditional formulas, W-K-one brought the mean P-E closest to zero; W-K-two and W-K-n produced myopic errors, whereas C-M-A-L left hyperopic errors.", "zh": "对于传统公式，WK1使平均预测误差最接近于零；WK2和WKn产生了近视误差，而CMAL则留下了远视误差。"}, {"id": "s3", "label": "金句 3", "text": "Hyporeflective tumour nodules were identified in all BCCs and were consistent with tumour nests on histopathology.", "speak": "Hyporeflective tumour nodules were identified in all B-C-C-s and were consistent with tumour nests on histopathology.", "zh": "在所有基底细胞癌中均识别出了低反射肿瘤结节，这与组织病理学上的肿瘤巢相一致。"}];
+    const TERMS = [{"id": "t1", "text": "Axial Length (AL)", "speak": "Axial Length", "ipa": "/ˈæksiəl lɛŋθ/", "zh": "眼轴长度 — 自角膜顶点至视网膜色素上皮层的距离"}, {"id": "t2", "text": "Prediction Error (PE)", "speak": "Prediction Error", "ipa": "/prɪˈdɪkʃən ˈɛrər/", "zh": "预测误差 — 术后实际屈光度减去公式预测度数的差值"}, {"id": "t3", "text": "Root-Mean-Square Absolute Error (RMSAE)", "speak": "Root Mean Square Absolute Error", "ipa": "/ruːt miːn skwɛr ˈæbsəluːt ˈɛrər/", "zh": "均方根绝对误差 — 评估IOL计算公式准确性的核心统计指标"}, {"id": "t4", "text": "Negative-Power IOL", "speak": "Negative Power IOL", "ipa": "/ˈnɛɡətɪv ˈpaʊər aɪ-oʊ-ɛl/", "zh": "负度数人工晶状体 — 专门用于极度近视或超长眼轴的特殊晶状体"}, {"id": "t5", "text": "Dermoepidermal Junction (DEJ)", "speak": "Dermoepidermal Junction", "ipa": "/ˌdɜːrmoʊˌɛpɪˈdɜːrməl ˈdʒʌŋkʃən/", "zh": "基底膜带 / 真皮表皮连接处 — 病理与OCT中评估肿瘤浸润的标志"}, {"id": "t6", "text": "Basal Cell Carcinoma (BCC)", "speak": "Basal Cell Carcinoma", "ipa": "/ˈbeɪsəl sɛl ˌkɑːrsɪˈnoʊmə/", "zh": "基底细胞癌 — 眼睑及眼周最常见的恶性肿瘤"}, {"id": "t7", "text": "Swept-Source Optical Coherence Technology (SS-OCT)", "speak": "Swept Source Optical Coherence Technology", "ipa": "/swɛpt sɔːrs ˈɑːptɪkəl koʊˈhɪrəns tɛkˈnɑːlədʒi/", "zh": "扫频光源光学相干断层扫描 — 具深穿透特性的前沿眼科影像技术"}];
+
+    let accent = "us";
+    let rate = 1.0;
+    let loopSingle = false;
+    let activeEl = null;
+    let activeId = null;
+    let queue = [];
+    let gapTimer = null;
+
+    const audio = new Audio();
+    audio.preservesPitch = true;
+    const statusEl = document.getElementById("status");
+
+    function clearPlaying() {
+      if (activeEl) {
+        activeEl.classList.remove("playing");
+        activeEl = null;
+      }
+    }
+
+    function stopPlayback() {
+      queue = [];
+      if (gapTimer) {
+        clearTimeout(gapTimer);
+        gapTimer = null;
+      }
+      audio.pause();
+      audio.currentTime = 0;
+      clearPlaying();
+      activeId = null;
+    }
+
+    function playItem(id, el, fromQueue = false) {
+      if (!fromQueue) {
+        queue = [];
+        if (gapTimer) {
+          clearTimeout(gapTimer);
+          gapTimer = null;
+        }
+      }
+      const src = AUDIO_MAP[id] && AUDIO_MAP[id][accent];
+      if (!src) {
+        statusEl.textContent = "该条目暂无音频";
+        return;
+      }
+      clearPlaying();
+      activeEl = el;
+      activeId = id;
+      if (el) el.classList.add("playing");
+
+      audio.src = src;
+      audio.playbackRate = rate;
+      audio.preservesPitch = true;
+      audio.play().then(() => {
+        statusEl.textContent = `播放中 · ${accent === "us" ? "美音" : "英音"} · ${rate}x`;
+      }).catch(() => {
+        statusEl.textContent = "请再次点击播放";
+      });
+    }
+
+    audio.addEventListener("ended", () => {
+      if (loopSingle && queue.length === 0 && activeId && activeEl) {
+        gapTimer = setTimeout(() => {
+          if (activeId && activeEl) playItem(activeId, activeEl, false);
+        }, 700);
+        return;
+      }
+      if (queue.length > 0) {
+        const next = queue.shift();
+        gapTimer = setTimeout(() => playItem(next.id, next.el, true), 650);
+        return;
+      }
+      clearPlaying();
+      activeId = null;
+      statusEl.textContent = "播放完成";
+    });
+
+    const sentencesEl = document.getElementById("sentences");
+    const rowEls = [];
+    SENTENCES.forEach((s) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "sentence-btn";
+      btn.innerHTML = `
+        <span class="badge">▶ ${s.label || "金句"}</span>
+        <span>
+          <span class="en-text">${s.text}</span>
+          <span class="zh-text">${s.zh || ""}</span>
+        </span>
+      `;
+      btn.addEventListener("click", () => playItem(s.id, btn));
+      sentencesEl.appendChild(btn);
+      rowEls.push(btn);
+    });
+
+    const termsEl = document.getElementById("terms");
+    TERMS.forEach((t) => {
+      const chip = document.createElement("button");
+      chip.type = "button";
+      chip.className = "term-chip";
+      chip.innerHTML = `
+        <span>🔊</span>
+        <strong>${t.text}</strong>
+        <span class="ipa">${t.ipa || ""}</span>
+        <span class="term-zh">${t.zh || ""}</span>
+      `;
+      chip.addEventListener("click", () => playItem(t.id, chip));
+      termsEl.appendChild(chip);
+    });
+
+    document.querySelectorAll(".accent-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        accent = b.dataset.accent;
+        document.querySelectorAll(".accent-btn").forEach((x) => x.classList.toggle("active", x === b));
+        if (activeId && activeEl && !audio.paused) playItem(activeId, activeEl);
+      });
+    });
+
+    document.querySelectorAll(".rate-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        rate = parseFloat(b.dataset.rate);
+        audio.playbackRate = rate;
+        document.querySelectorAll(".rate-btn").forEach((x) => x.classList.toggle("active", x === b));
+      });
+    });
+
+    const loopBtn = document.getElementById("loopBtn");
+    loopBtn.addEventListener("click", () => {
+      loopSingle = !loopSingle;
+      loopBtn.textContent = loopSingle ? "🔁 单句循环：开" : "🔁 单句循环：关";
+      loopBtn.classList.toggle("active", loopSingle);
+    });
+
+    document.getElementById("playAllBtn").addEventListener("click", () => {
+      stopPlayback();
+      queue = SENTENCES.map((s, i) => ({ id: s.id, el: rowEls[i] }));
+      const first = queue.shift();
+      if (first) playItem(first.id, first.el, true);
+    });
+
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      stopPlayback();
+      statusEl.textContent = "已停止";
+    });
+  </script>
+</body>
+</html>
